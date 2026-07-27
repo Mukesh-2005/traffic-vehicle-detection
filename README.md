@@ -1,6 +1,6 @@
 # Traffic Vehicle Detection using YOLOv8
 
-Real-time vehicle detection system for Indian traffic scenarios using YOLOv8s.
+Real-time vehicle detection system for Indian traffic scenarios using YOLOv8m.
 
 ## 🎯 Results
 
