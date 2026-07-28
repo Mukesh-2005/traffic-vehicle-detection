@@ -145,7 +145,7 @@ Perfect for portfolio showing practical skills!
 
 ## 🎬 Demo Video
 
-([Download Demo Video](https://github.com/Mukesh-2005/traffic-vehicle-detection/releases/download/v1.0-demo/demo.mp4))
+([Download Demo Video](https://github.com/Mukesh-2005/traffic-vehicle-detection/releases/tag/v1.0-demo)
 
 **Quick Demo:** Real-time vehicle detection on Indian traffic videos
 
