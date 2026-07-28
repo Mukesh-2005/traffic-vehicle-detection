@@ -92,13 +92,14 @@ python src/train.py --data data.yaml --epochs 100 --batch 16 --model s
 ```
 
 ## 📁 Project Structure
+```
 ├── src/ - Source code (inference, training, utils)
 ├── notebooks/ - Jupyter notebooks (methodology)
 ├── results/ - Training results (plots, metrics)
 ├── data/ - Dataset information
 ├── models/ - Model info & download links
 └── docs/ - Detailed documentation
-
+```
 ## 💡 Key Learnings
 
 1. **Data Quality > Model Size**
