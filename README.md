@@ -1,17 +1,26 @@
 # Traffic Vehicle Detection using YOLOv8
 
-Real-time vehicle detection system for Indian traffic scenarios using YOLOv8m.
+Vehicle detection for Indian traffic scenes, trained with YOLO11l and YOLOv8s.
 
 ## 🎯 Results
 
-**Validation Performance:**
+**Two models were trained:**
+
+| Model | Training data | Validation images | mAP50 | mAP50-95 |
+|---|---|---|---|---|
+| YOLO11l | 6,928 images | 1,481 | 0.459 | 0.310 |
+| YOLOv8s | a cleaned set of about 1,300 images | 497 | 0.749 | 0.482 |
+
+The two models used different validation images, so the scores are not a direct comparison. YOLO11l was strong on cars (0.812) and weak on trucks (0.340) and auto-rickshaws (0.335).
+
+**YOLOv8s validation performance:**
 - **mAP50:** 0.749 ✓
 - **mAP50-95:** 0.482
 - **Inference Speed:** 4.2ms per image
 
-### Per-Class Performance
+### Per-Class Performance (YOLOv8s)
 
-| Class | Images | Precision | Recall | mAP50 | mAP50-95 |
+| Class | Validation images with this class | Precision | Recall | mAP50 | mAP50-95 |
 |-------|--------|-----------|--------|-------|----------|
 | Car | 265 | 0.883 | 0.607 | 0.762 | 0.526 |
 | Bus | 99 | 0.688 | 0.872 | 0.880 ⭐ | 0.643 |
@@ -30,26 +39,22 @@ Real-time vehicle detection system for Indian traffic scenarios using YOLOv8m.
 
 ### Solution Implemented
 1. **Data Consolidation:** Merged Roboflow + IDD datasets
-2. **Class Balancing:** Created 1:1 ratio (perfect balance)
+2. **Class Balancing:** Reduced the number of car images, which dominated the data
 3. **Smart Splitting:** Per-class 70/15/15 split
 4. **Quality Focus:** Removed low-quality/duplicate classes
 
 ### Final Result
-- **mAP50: 0.749** (6.9x improvement!)
-- All classes perform balanced (0.63-0.88)
-- Production-ready inference (4.2ms)
+- **mAP50: 0.749** on the validation set
+- Best class: bus (0.880). Weakest: truck (0.634)
+- 4.2ms per image on a Tesla T4 GPU
+- The first model (0.108) used different data, so the two scores are not directly comparable
 
 ## 🗂️ Dataset
 
-**Size:** 1,300 perfectly balanced images
-**Classes:** 5 vehicle types
-- Car (265 images)
-- Bus (99 images)
-- Truck (100 images)
-- Motorcycle (122 images)
-- Auto-rickshaw (41 images)
+**Size:** about 1,300 images
+**Classes:** car, bus, truck, motorcycle, auto-rickshaw
 
-**Key Feature:** All splits have identical class distribution (1:1 ratio)
+Cars are still the largest class in the validation set: 648 labelled cars against 58 auto-rickshaws (from the confusion matrix in `results/`).
 
 See [Dataset Details](data/dataset_info.md)
 
@@ -103,12 +108,11 @@ python src/train.py --data data.yaml --epochs 100 --batch 16 --model s
 ## 💡 Key Learnings
 
 1. **Data Quality > Model Size**
-   - 1,300 perfect images outperformed 9,898 imbalanced images
-   - Small, balanced dataset better than large, messy dataset
+   - A smaller, cleaner dataset gave a more useful model than the first messy merge
 
 2. **Class Balance Matters**
-   - 1:1 ratio ensures fair learning
-   - All classes perform well (no underperformers)
+   - Reducing the car-heavy imbalance came before trying a bigger model
+   - Trucks and motorcycles are still the weakest classes
 
 3. **Smart Data Splitting**
    - Per-class split > random split
@@ -125,7 +129,8 @@ python src/train.py --data data.yaml --epochs 100 --batch 16 --model s
 
 ## 📊 Training Details
 
-- **Model:** YOLOv8s
+YOLOv8s run (the released model):
+
 - **Epochs:** 100
 - **Batch Size:** 16
 - **Image Size:** 640x640
@@ -142,7 +147,6 @@ This project demonstrates:
 - ✓ ML pipeline optimization
 - ✓ Real-world constraints handling
 
-Perfect for portfolio showing practical skills!
 
 ## 🎬 Demo Video
 
@@ -160,7 +164,7 @@ Perfect for portfolio showing practical skills!
 
 **Star Mukesh**
 - Email: starmukesh2005@gmail.com
-- LinkedIn: [Profile](https://linkedin.com/in/mukesh-k)
+- LinkedIn: [Profile](https://www.linkedin.com/in/mksh2005)
 - GitHub: [@Mukesh-2005](https://github.com/Mukesh-2005)
 
 ## 📄 License
