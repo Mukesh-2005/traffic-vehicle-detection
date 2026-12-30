@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document explains how we consolidated multiple datasets into one perfectly balanced dataset.
+This document explains how we consolidated multiple datasets into one balanced dataset.
 
 ## Challenge
 
