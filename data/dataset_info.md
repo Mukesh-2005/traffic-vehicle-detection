@@ -122,7 +122,7 @@ results = model.train(data="data.yaml", epochs=100)
 
 ## Notes
 
-- Dataset is perfectly balanced for fair model learning
+- Dataset is balanced for fair model learning
 - Small size (1,300 images) but high quality
 - Per-class split ensures no train-test distribution shift
 - Optimal for detecting all vehicle types equally
